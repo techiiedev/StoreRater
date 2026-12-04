@@ -10,6 +10,9 @@ import { notFound } from "./middlewares/not-found.middleware.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
+import storesRoutes from "./modules/stores/stores.routes.js";
+import ratingsRoutes from "./modules/ratings/ratings.routes.js";
+import ownerRoutes from "./modules/owner/owner.routes.js";
 
 const app = express();
 
@@ -46,9 +49,16 @@ app.use("/api/v1/auth", authRoutes);
 
 app.use("/api/v1/admin", adminRoutes);
 
+app.use("/api/v1/stores", storesRoutes);
+
+app.use("/api/v1/ratings", ratingsRoutes);
+
+app.use("/api/v1/owner", ownerRoutes);
+
 // Handle unknown routes
 app.use(notFound);
 
-// Centralized error handling (must remain last)
+// Centralized error handling
 app.use(errorHandler);
+
 export default app;
