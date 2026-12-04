@@ -9,6 +9,7 @@ import healthRoutes from "./routes/health.routes.js";
 import { notFound } from "./middlewares/not-found.middleware.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import authRoutes from "./modules/auth/auth.routes.js";
+import adminRoutes from "./modules/admin/admin.routes.js";
 
 const app = express();
 
@@ -42,6 +43,8 @@ app.use("/api", apiLimiter);
 app.use("/api/v1/health", healthRoutes);
 
 app.use("/api/v1/auth", authRoutes);
+
+app.use("/api/v1/admin", adminRoutes);
 
 // Handle unknown routes
 app.use(notFound);
