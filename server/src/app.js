@@ -8,6 +8,7 @@ import { env } from "./config/env.js";
 import healthRoutes from "./routes/health.routes.js";
 import { notFound } from "./middlewares/not-found.middleware.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
+import authRoutes from "./modules/auth/auth.routes.js";
 
 const app = express();
 
@@ -39,6 +40,8 @@ app.use("/api", apiLimiter);
 
 // API routes
 app.use("/api/v1/health", healthRoutes);
+
+app.use("/api/v1/auth", authRoutes);
 
 // Handle unknown routes
 app.use(notFound);
