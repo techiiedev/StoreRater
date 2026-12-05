@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import AdminDashboard from "./pages/AdminDashboard";
 import UserDashboard from "./pages/UserDashboard";
+import OwnerDashboard from "./pages/OwnerDashboard";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -56,7 +57,7 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={["store_owner"]} />}>
-        <Route path="/owner" element={<div>Store Owner Dashboard – Coming Next</div>} />
+        <Route path="/owner" element={<OwnerDashboard />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
