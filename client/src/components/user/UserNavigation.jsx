@@ -1,0 +1,65 @@
+
+import {
+  Store,
+  LogOut,
+  Moon,
+  Sun,
+  Compass,
+} from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
+import "../../styles/user-dashboard.css";
+import "../../styles/admin-navigation.css";
+
+export default function UserNavigation({ user, onLogout }) {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <header className="workspace-nav">
+      <div className="workspace-nav-inner">
+        <div className="workspace-brand">
+          <span className="workspace-brand-mark">
+            <Store size={21} strokeWidth={2.2} />
+          </span>
+          <span className="workspace-brand-name">
+            Store<span>Rater</span>
+          </span>
+        </div>
+
+        <div className="user-nav-current">
+          <Compass size={17} />
+          <span>Discover stores</span>
+        </div>
+
+        <div className="workspace-nav-actions">
+          <button
+            className="workspace-theme-toggle"
+            onClick={toggleTheme}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+
+          <div className="workspace-user">
+            <span className="workspace-avatar">
+              {user?.name?.charAt(0)?.toUpperCase() || "U"}
+            </span>
+            <span className="workspace-user-details">
+              <strong>{user?.name || "User"}</strong>
+              <small>Customer</small>
+            </span>
+          </div>
+
+          <button
+            className="workspace-logout"
+            onClick={onLogout}
+            title="Sign out"
+            aria-label="Sign out"
+          >
+            <LogOut size={18} />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

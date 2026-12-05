@@ -6,6 +6,7 @@ import LoadingScreen from "./components/LoadingScreen";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import AdminDashboard from "./pages/AdminDashboard";
+import UserDashboard from "./pages/UserDashboard";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -51,7 +52,7 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
-        <Route path="/dashboard" element={<div>User Dashboard – Coming Next</div>} />
+        <Route path="/dashboard" element={<UserDashboard />} />
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={["store_owner"]} />}>
