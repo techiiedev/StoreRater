@@ -13,7 +13,6 @@ router.get("/", (req, res) => {
     uptime: process.uptime(),
   });
 });
-
 // Database readiness check
 router.get("/database", async (req, res, next) => {
   try {
