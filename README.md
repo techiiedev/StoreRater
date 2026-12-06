@@ -25,8 +25,7 @@ A role-based full-stack web application that allows users to discover registered
 15. [Security Implementation](#-security-implementation)
 16. [Testing Guide](#-testing-guide)
 17. [Deployment Guide](#-deployment-guide)
-18. [Future Improvements](#-future-improvements)
-19. [Author](#-author)
+18. [Author](#-author)
 
 ---
 
