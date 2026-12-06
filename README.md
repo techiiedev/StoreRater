@@ -1001,26 +1001,8 @@ Apply the database migrations before starting the backend.
 
 ---
 
-## 18. Future Improvements
 
-Potential improvements for future versions include:
-
-- Email verification and password recovery.
-- Profile management.
-- Advanced analytics for store owners.
-- Store categories and location-based discovery.
-- Rating distribution charts.
-- Admin activity logs.
-- Automated backend and frontend test suites.
-- API documentation using Swagger/OpenAPI.
-- Docker-based development and deployment.
-- CI/CD integration using GitHub Actions.
-- More advanced search and filtering.
-- Image uploads for store profiles.
-
----
-
-## 19. Author
+## 18. Author
 
 **Devesh Upadhyay**
 
